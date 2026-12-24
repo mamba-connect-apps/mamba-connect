@@ -1,0 +1,48 @@
+{
+  "version": "1.0.2",
+  "date": "2026-12-24",
+  "beta": false,
+  "apps": {
+    "android": "1.0.2",
+    "windows": "1.0.2",
+    "linux": "1.0.2",
+    "play": null,
+    "appstore": null
+  },
+  "files": {
+    "android-arm64": {
+      "url": "https://github.com/mamba-connect-apps/mamba-connect/releases/download/v1.0.2/mamba-connect-android.apk",
+      "size": 35694820,
+      "sha256": "b23e982bea1a6a219ad3e632d231ef01523903a827f49fb0035dde453ef3bbd9"
+    },
+    "android-armv7": {
+      "url": "https://github.com/mamba-connect-apps/mamba-connect/releases/download/v1.0.2/mamba-connect-android-tv.apk",
+      "size": 36378864,
+      "sha256": "d8e30b434bc524b75a55f8aefceb7fed571609fe2af501ec21ff77792da5014b"
+    },
+    "windows": {
+      "url": "https://github.com/mamba-connect-apps/mamba-connect/releases/download/v1.0.2/mamba-connect-windows.exe",
+      "size": 25492746,
+      "sha256": "6681579bfc735d6c75366ea72f73201d6c587fc5791f06cc1a6c6b8a68ae4a1c"
+    },
+    "linux-deb": {
+      "url": "https://github.com/mamba-connect-apps/mamba-connect/releases/download/v1.0.2/mamba-connect-linux.deb",
+      "size": 29330552,
+      "sha256": "b79a1172c9f461e254c9ae0a4745924abb2bf0c126621982cae3218491506ea7"
+    },
+    "linux-rpm": {
+      "url": "https://github.com/mamba-connect-apps/mamba-connect/releases/download/v1.0.2/mamba-connect-linux.rpm",
+      "size": 30291816,
+      "sha256": "70741156b78850f7aa3babfc25aedb21a34486b96f4812197e458ea7b90d0a6a"
+    },
+    "linux-arch": {
+      "url": "https://github.com/mamba-connect-apps/mamba-connect/releases/download/v1.0.2/mamba-connect-linux.pkg.tar.zst",
+      "size": 27650537,
+      "sha256": "16d3fe6de335f15cdb6e1f8b2381c7bdc687b00b5d4ee9d2c8677ae07cadb7c8"
+    }
+  },
+  "stores": {
+    "play": null,
+    "appstore": null
+  }
+}
