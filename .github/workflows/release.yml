@@ -1,0 +1,36 @@
+# Publishes a release from the files of a draft: checks their checksums first.
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, for example 1.0.1
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the files of the draft
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          id=$(gh api "repos/$GH_REPO/releases" --jq ".[] | select(.draft and .name==\"files $VERSION\") | .id")
+          test -n "$id"
+          echo "DRAFT=$id" >> "$GITHUB_ENV"
+          mkdir files
+          gh api "repos/$GH_REPO/releases/$id/assets" --jq '.[] | "\(.id) \(.name)"' | while read -r asset name; do
+            gh api -H 'Accept: application/octet-stream' "repos/$GH_REPO/releases/assets/$asset" > "files/$name"
+          done
+          cd files && sha256sum --strict -c "../checksums/$VERSION.txt"
+          test "$(ls | wc -l)" = "$(wc -l < "../checksums/$VERSION.txt")"
+          cp "../checksums/$VERSION.txt" SHA256SUMS.txt
+      - name: Publish
+        run: |
+          gh release create "v$VERSION" files/* --target "$GITHUB_SHA" --title "Mamba Connect $VERSION" --notes-file "notes/$VERSION.md" --latest
+          gh api -X DELETE "repos/$GH_REPO/releases/$DRAFT"
